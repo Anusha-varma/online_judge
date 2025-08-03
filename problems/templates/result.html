@@ -1,0 +1,30 @@
+<h1 class="text-lg font-bold mb-2 text-green-400">Execution Result</h1>
+
+{% if submit_result %}
+<div class="mb-4">
+    <h2 class="font-bold text-lg mb-2">Testcase Results:</h2>
+    <ul>
+      {% for result in testcase_results %}
+        <li class="mb-2 p-2 rounded {% if result.passed %}bg-green-100 text-green-800{% else %}bg-red-100 text-red-800{% endif %}">
+          <strong>Testcase {{ forloop.counter }}:</strong><br>
+          <strong>Input:</strong> <pre class="inline">{{ result.input }}</pre><br>
+          <strong>Your Output:</strong> <pre class="inline">{{ result.output }}</pre><br>
+          <strong>Expected Output:</strong> <pre class="inline">{{ result.expected }}</pre><br>
+          <strong>Status:</strong> {% if result.passed %}Passed ✅{% else %}Failed ❌{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <p><strong>Final Verdict:</strong> 
+    {% if verdict == "Accepted ✅" %}
+      <span class="text-green-500 font-bold">{{ verdict }}</span>
+    {% else %}
+      <span class="text-red-500 font-bold">{{ verdict }}</span>
+    {% endif %}
+  </p>
+  {% else %}
+<p><strong>Input:</strong> <pre>{{ form.cleaned_data.input_data }}</pre></p>
+<p><strong>Your Output:</strong> <pre>{{ output }}</pre></p>
+<p><strong>Expected Output:</strong> <pre>{{ expected_output }}</pre></p>
+{% endif %}
